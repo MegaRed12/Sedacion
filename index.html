@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEDACIÓN DENTAL</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/sedacion.css" />
+    <link rel="stylesheet" href="css/sedacionC.css" />
+    <link rel="stylesheet" href="css/sedacionInc.css" />
+    <link rel="stylesheet" href="css/objetivo.css" />
+    <link rel="stylesheet" href="css/exito.css" />
+    <link rel="stylesheet" href="css/nosotros.css" />
+    <link rel="stylesheet" href="css/preguntas.css" />
+    <link rel="stylesheet" href="css/testimonios.css" />
+    <link rel="stylesheet" href="css/ubicacion.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon" />
+  </head>
+  <body>
+    <div id="header"></div>
+    <script>
+      fetch("components/header.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("header").innerHTML = data;
+
+          // Cargar script del scroll después de insertar el header
+          const script = document.createElement("script");
+          script.src = "js/header-scroll.js";
+          document.body.appendChild(script);
+        });
+    </script>
+    <div id="hero"></div>
+    <div id="sedacion"></div>
+    <div id="sedacionC"></div>
+    <div id="sedacionInc"></div>
+    <div id="objetivo"></div>
+    <div id="CasosDeExito"></div>
+    <div id="nosotros"></div>
+    <div id="preguntas"></div>
+    <div id="testimonios"></div>
+    <div id="ubicacion"></div>
+    <div id="footer"></div>
+    <div class="whatsapp-btn">
+      <a
+        href="https://wa.me/5213221234567"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chatear por WhatsApp"
+      >
+        <i class="bi bi-whatsapp"></i>
+      </a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/faq.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        // Abre el primer ítem automáticamente
+        if (faqItems.length > 0) {
+          faqItems[0].classList.add("active");
+          const firstBtn = faqItems[0].querySelector(".faq-question");
+          firstBtn.setAttribute("aria-expanded", "true");
+        }
+
+        faqItems.forEach((item) => {
+          const questionButton = item.querySelector(".faq-question");
+
+          questionButton.addEventListener("click", () => {
+            const isActive = item.classList.contains("active");
+
+            // Cierra todos
+            faqItems.forEach((i) => {
+              i.classList.remove("active");
+              i.querySelector(".faq-question").setAttribute(
+                "aria-expanded",
+                "false"
+              );
+            });
+
+            // Si el que se clickeó no estaba activo, se abre
+            if (!isActive) {
+              item.classList.add("active");
+              questionButton.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

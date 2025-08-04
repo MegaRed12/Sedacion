@@ -1,0 +1,65 @@
+.casos-exito {
+  background-color: #E6F0FA;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.casos-exito h2 {
+  font-size: 2.5rem;
+  color: rgb(5, 44, 102);
+  margin-bottom: 10px;
+}
+
+.casos-exito p {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 40px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.casosexito-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.casosexito-item {
+  width: 260px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.casosexito-item:hover {
+  transform: scale(1.03);
+}
+
+.casosexito-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media screen and (max-width: 768px) {
+  .casos-exito h2 {
+    font-size: 2rem;
+  }
+
+  .casos-exito p {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+
+  .casosexito-item {
+    width: 90%; 
+  }
+}
+

@@ -1,0 +1,21 @@
+footer {
+  background-color: var(--main-second-color);
+  margin: 0;
+}
+footer h3 {
+  padding: 10px;
+  color: #fff;
+  text-align: center;
+  font-weight: 400;
+  font-size: 0.8em;
+}
+@media (min-width: 767px)
+{
+footer h3 {
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+  font-weight: 400;
+  font-size: 0.9em;
+}
+}

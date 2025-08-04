@@ -1,0 +1,143 @@
+/* Reset y tipografía base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", "Segoe UI", sans-serif;
+}
+
+/* Header */
+header {
+  background-color: #017d7f;
+  padding: 1rem 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: top 0.3s ease;
+}
+
+/* Contenedor principal */
+.container-menu {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+}
+
+/* Logo */
+.container-logo-menu {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+.container-logo-menu img {
+  height: 48px;
+}
+
+/* Navegación */
+.index-menu {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+  align-items: center;
+}
+
+.index-menu .link,
+#contacto-header {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 6px 0;
+}
+
+/* Línea inferior animada en hover */
+.index-menu .link::after,
+#contacto-header::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #b8f3f3;
+  transition: width 0.3s ease;
+}
+
+.index-menu .link:hover::after,
+#contacto-header:hover::after {
+  width: 100%;
+}
+
+/* Hover color */
+.index-menu .link:hover {
+  color: #b8f3f3;
+}
+
+/* Botón destacado "Conexión Privada" */
+#contacto-header {
+  background-color: #b8f3f3;
+  color: #017d7f;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#contacto-header:hover {
+  background-color: #ffffff;
+  color: #017d7f;
+}
+
+/* Icono menú móvil */
+.icon-menu {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  margin-left: 1rem;
+}
+
+.icon-menu .lineaMenu {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .index-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #017d7f;
+    flex-direction: column;
+    width: 100%;
+    display: none;
+    padding: 1rem;
+  }
+
+  .index-menu.show {
+    display: flex;
+  }
+
+  .icon-menu {
+    display: flex;
+  }
+
+  #contacto-header {
+    align-self: flex-start;
+  }
+}
